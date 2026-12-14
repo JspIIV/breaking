@@ -1,0 +1,9 @@
+{
+  "name": "breaking",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": { "test": "python tests/breaking_rules.py" },
+  "dependencies": { "ethers": "^6.17.0", "genlayer-js": "^2.1.0" }
+}
