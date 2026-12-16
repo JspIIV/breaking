@@ -14,7 +14,9 @@ validator reads it again on its own.
   BREAKING  the notes describe a change that breaks that surface (removed, renamed, new required argument, changed
             behaviour, dropped runtime or module format it relies on)
   SAFE      the notes describe no change that breaks it
-  UNCLEAR   the notes are too vague to tell ("various fixes", "see the docs")
+  UNCLEAR   the notes are too vague to tell ("various fixes", "see the docs"), or they are longer than the model is
+            shown and nothing in the part it read breaks the surface: a break may be described after the cut, so SAFE
+            is stored only from notes read whole (the record's "complete")
 
 Each validator asks its own model, and the round agrees only if every validator read the same notes and reached the
 same verdict. A release GitHub cannot serve, or a model answer that cannot be read: nothing stored, ask again.
@@ -33,7 +35,7 @@ REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$")
 TAG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._@/+-]{0,99}$")
 TEXT_LIMIT = 16000
 VERDICTS = ("BREAKING", "SAFE", "UNCLEAR")
-RECORD_KEYS = ("id", "repo", "tag", "surface", "asker", "checked_at", "source", "release", "published_at", "notes_sha", "verdict", "digest")
+RECORD_KEYS = ("id", "repo", "tag", "surface", "asker", "checked_at", "source", "release", "published_at", "notes_sha", "complete", "verdict", "digest")
 
 
 def _now() -> int:
@@ -135,19 +137,27 @@ def verdict_of(raw):
     return words[0] if len(words) == 1 else None
 
 
+def complete(rel: dict) -> bool:
+    """True when the model is shown the whole of the notes, not a prefix cut at TEXT_LIMIT."""
+    return len(_clean(rel["notes"], 10 ** 9)) <= TEXT_LIMIT
+
+
 def judge(tag: str, surface: str, rel: dict):
     if not rel["notes"].strip():
         return "UNCLEAR"   # a release with no notes says nothing either way; no model is asked
     try:
-        return verdict_of(gl.nondet.exec_prompt(task(tag, surface, rel)))
+        v = verdict_of(gl.nondet.exec_prompt(task(tag, surface, rel)))
     except Exception:
         return None
+    if v == "SAFE" and not complete(rel):
+        return "UNCLEAR"   # the model saw only a prefix; a break may be described after the cut, so never SAFE
+    return v
 
 
 def assemble(meta: dict, rel: dict, verdict: str) -> dict:
     rec = dict(meta)
     rec.update({"release": rel["release"], "published_at": rel["published_at"], "notes_sha": rel["notes_sha"],
-                "verdict": verdict})
+                "complete": complete(rel), "verdict": verdict})
     rec["digest"] = sha({k: rec[k] for k in RECORD_KEYS if k != "digest"})
     return rec
 
@@ -159,6 +169,8 @@ def well_formed(rec, meta: dict) -> bool:
         return False
     if rec["verdict"] not in VERDICTS or not re.match(r"^[0-9a-f]{64}$", str(rec["notes_sha"])):
         return False
+    if not isinstance(rec["complete"], bool) or (rec["verdict"] == "SAFE" and not rec["complete"]):
+        return False   # SAFE is only ever stored from notes read whole
     return rec["digest"] == sha({k: rec[k] for k in RECORD_KEYS if k != "digest"})
 
 

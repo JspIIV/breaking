@@ -1,0 +1,101 @@
+{
+  "address": "0x444aBfCc86f582c8Ac4847Ee8E7960170c83772a",
+  "at": "2026-12-14T15:30:38.097Z",
+  "cases": [
+    {
+      "case": "chalk 5 and CommonJS require",
+      "args": [
+        "chalk/chalk",
+        "v5.0.0",
+        "require('chalk') from CommonJS code"
+      ],
+      "want": "BREAKING",
+      "got": "BREAKING",
+      "record": {
+        "asker": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+        "checked_at": 1797262202,
+        "digest": "8dc4e7b720e4e81b2a7bbc457f8d84bc80f75a6ed4682c1a29b46e4ef88aed69",
+        "id": "2",
+        "notes_sha": "851a6e45f99385431be9e1ae1d598c6f140489944c553542d46dabfb8cd1bc98",
+        "published_at": "2021-11-26T10:13:19Z",
+        "release": "54123394",
+        "repo": "chalk/chalk",
+        "source": "https://api.github.com/repos/chalk/chalk/releases/tags/v5.0.0",
+        "surface": "require('chalk') from CommonJS code",
+        "tag": "v5.0.0",
+        "verdict": "BREAKING"
+      },
+      "tx": "0xe4f6ad7359f2af2f4743358fea234651f390d12faeb175fb566f4baf0f51cec0",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0xe4f6ad7359f2af2f4743358fea234651f390d12faeb175fb566f4baf0f51cec0",
+      "pass": true
+    },
+    {
+      "case": "Express 5 on Node 16",
+      "args": [
+        "expressjs/express",
+        "v5.0.0",
+        "an Express app running on Node.js 16"
+      ],
+      "want": "BREAKING",
+      "got": "BREAKING",
+      "record": {
+        "asker": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+        "checked_at": 1797262061,
+        "digest": "6f7a36538775f1691f76ae7d192351539ad2c8aeadef11a529fd4f7010e4d546",
+        "id": "0",
+        "notes_sha": "ee58df019edf157b1c06b79edcb41d8d2fc7cb648e920492c16116a9e41872dc",
+        "published_at": "2024-09-10T04:51:37Z",
+        "release": "174251842",
+        "repo": "expressjs/express",
+        "source": "https://api.github.com/repos/expressjs/express/releases/tags/v5.0.0",
+        "surface": "an Express app running on Node.js 16",
+        "tag": "v5.0.0",
+        "verdict": "BREAKING"
+      },
+      "tx": "0x9de9a60ef8a10ff8b60cb55768cb7c1a0cc2914ba23b82033d4d1236ef3a6875",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0x9de9a60ef8a10ff8b60cb55768cb7c1a0cc2914ba23b82033d4d1236ef3a6875",
+      "pass": true
+    },
+    {
+      "case": "got 12.0.1 patch",
+      "args": [
+        "sindresorhus/got",
+        "v12.0.1",
+        "got() requests with the retry option"
+      ],
+      "want": "SAFE",
+      "got": "SAFE",
+      "record": {
+        "asker": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+        "checked_at": 1797262098,
+        "digest": "72f1115d96e2d580282f8f98d2ec2e6a62d511477830701351b65523a724cd88",
+        "id": "1",
+        "notes_sha": "a7f3ffe74025fdc0dc8452f6610c76baa2b5e44db79db77e5252d1733bb9a659",
+        "published_at": "2022-01-09T14:57:19Z",
+        "release": "56690629",
+        "repo": "sindresorhus/got",
+        "source": "https://api.github.com/repos/sindresorhus/got/releases/tags/v12.0.1",
+        "surface": "got() requests with the retry option",
+        "tag": "v12.0.1",
+        "verdict": "SAFE"
+      },
+      "tx": "0x4156193b762628932c25bcb49e369b5975ef9ee570024077ce8ec92da1742d5e",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0x4156193b762628932c25bcb49e369b5975ef9ee570024077ce8ec92da1742d5e",
+      "pass": true
+    },
+    {
+      "case": "no such release",
+      "args": [
+        "chalk/chalk",
+        "v99.0.0",
+        "require('chalk') from CommonJS code"
+      ],
+      "want": "NOTHING",
+      "got": "nothing stored",
+      "record": null,
+      "tx": "0x685adf0c318450662c4f1b2fa4bb5df3c57f262856d633e1cb6912495c6c216d",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0x685adf0c318450662c4f1b2fa4bb5df3c57f262856d633e1cb6912495c6c216d",
+      "pass": true
+    }
+  ]
+}

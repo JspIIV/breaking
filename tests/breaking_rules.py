@@ -65,6 +65,31 @@ reset(); serve(); w.leader_model = says("SAFE")
 ask(c, tag="v1.0.0-beta+1")
 check("tag characters are encoded in the URL", w.urls[0].endswith("/releases/tags/v1.0.0-beta%2B1"))
 
+print("\nlong notes")
+LONG = "### Fixes\n" + "- fixed a typo in an unrelated doc page\n" * 600 + "### Breaking\n- Removed require('chalk'); the package is ESM only."
+check("the test notes are longer than the model is shown", len(LONG) > m.TEXT_LIMIT and "Removed require" not in m._clean(LONG, m.TEXT_LIMIT))
+reset(); serve(body=LONG); w.leader_model = says("SAFE")
+r = ask(c)
+rec = json.loads(c.get_check(r["id"]))
+check("notes cut before the break, models say SAFE: UNCLEAR stored, safe() false (the steward's case)",
+      r["ok"] and r["verdict"] == "UNCLEAR" and not c.safe(r["id"]) and rec["complete"] is False)
+reset(); serve(body=LONG); w.leader_model = says("BREAKING")
+r = ask(c)
+check("a break seen in the part that was read is still BREAKING", r["verdict"] == "BREAKING")
+reset(); serve(); w.leader_model = says("SAFE")
+r = ask(c, surface="chalk.red() called from an ESM module")
+check("short notes read whole: SAFE stands, marked complete", r["verdict"] == "SAFE" and json.loads(c.get_check(r["id"]))["complete"] is True)
+n = len(c.ids)
+reset(); serve(body=LONG); w.leader_model = says("SAFE")
+w.tamper = lambda rec: dict(rec, verdict="SAFE", digest=m.sha({k: dict(rec, verdict="SAFE")[k] for k in m.RECORD_KEYS if k != "digest"}))
+try:
+    refused = not ask(c)["ok"]
+except stub.RoundFailed:
+    refused = True
+check("a leader that stores SAFE from cut notes anyway is refused by validators: nothing stored", refused and len(c.ids) == n)
+w.tamper = None
+check("SAFE with complete false never passes the record check", not m.well_formed(dict(rec, verdict="SAFE", complete=False, digest=m.sha({k: dict(rec, verdict="SAFE", complete=False)[k] for k in m.RECORD_KEYS if k != "digest"})), {k: rec[k] for k in ("id", "repo", "tag", "surface", "asker", "checked_at", "source")}))
+
 print("\nnothing stored")
 n = len(c.ids)
 reset(); serve(status=404)

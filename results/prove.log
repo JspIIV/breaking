@@ -1,17 +1,21 @@
 chalk 5 and CommonJS require
-  tx 0xb64d33bd72e203c0e96ee0f7de6e81c84a567a415ab84da505a1add1da6e8e9a
-   TIMEOUT
+  tx 0x439b2ec691c3eb180d6d038b0a4e928e84b1d9dc7a06e74b3b236d779f50cff0
+   ACCEPTED
 Express 5 on Node 16
-  tx 0x9de9a60ef8a10ff8b60cb55768cb7c1a0cc2914ba23b82033d4d1236ef3a6875
+  tx 0x1058a9a65c187b41caf27d3c2dbe1133c16346d5b79290436fc953b9af3e9c23
    ACCEPTED
 got 12.0.1 patch
-  tx 0x4156193b762628932c25bcb49e369b5975ef9ee570024077ce8ec92da1742d5e
+  tx 0xebc0a1df920c4fc0eb6fe83b36b33453ae93ad87bf64480b6fd14832b1f4f489
+   ACCEPTED
+Node 18, a break described after the 16,000 character cut
+  tx 0xc74c7261945c4966ca19734f49028e655f7baa61046777860fd131ab59d8eedd
    ACCEPTED
 no such release
-  tx 0x685adf0c318450662c4f1b2fa4bb5df3c57f262856d633e1cb6912495c6c216d
+  tx 0x36a9e673aec5f4a7b54a36a7ea1e69aaa4c0a170aac38a603ebc0831c4c92f5c
    ACCEPTED
-FAIL chalk 5 and CommonJS require -> nothing stored | want BREAKING
+PASS chalk 5 and CommonJS require -> BREAKING | want BREAKING
 PASS Express 5 on Node 16 -> BREAKING | want BREAKING
 PASS got 12.0.1 patch -> SAFE | want SAFE
+PASS Node 18, a break described after the 16,000 character cut -> UNCLEAR | want NOT_SAFE
 PASS no such release -> nothing stored | want NOTHING
-3/4
+5/5

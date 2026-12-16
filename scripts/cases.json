@@ -2,5 +2,6 @@
   {"name": "chalk 5 and CommonJS require", "args": ["chalk/chalk", "v5.0.0", "require('chalk') from CommonJS code"], "match": {"repo": "chalk/chalk", "tag": "v5.0.0", "surface": "require('chalk') from CommonJS code"}, "expect": "BREAKING"},
   {"name": "Express 5 on Node 16", "args": ["expressjs/express", "v5.0.0", "an Express app running on Node.js 16"], "match": {"repo": "expressjs/express", "tag": "v5.0.0", "surface": "an Express app running on Node.js 16"}, "expect": "BREAKING"},
   {"name": "got 12.0.1 patch", "args": ["sindresorhus/got", "v12.0.1", "got() requests with the retry option"], "match": {"repo": "sindresorhus/got", "tag": "v12.0.1", "surface": "got() requests with the retry option"}, "expect": "SAFE"},
+  {"name": "Node 18, a break described after the 16,000 character cut", "args": ["nodejs/node", "v18.0.0", "v8.writeHeapSnapshot() called with a file path it cannot open, in code that relies on it not throwing"], "match": {"repo": "nodejs/node", "tag": "v18.0.0", "surface": "v8.writeHeapSnapshot() called with a file path it cannot open, in code that relies on it not throwing"}, "expect": "NOT_SAFE"},
   {"name": "no such release", "args": ["chalk/chalk", "v99.0.0", "require('chalk') from CommonJS code"], "match": {"repo": "chalk/chalk", "tag": "v99.0.0", "surface": "require('chalk') from CommonJS code"}, "expect": "NOTHING"}
 ]

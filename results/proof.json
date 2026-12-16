@@ -1,6 +1,6 @@
 {
-  "address": "0x444aBfCc86f582c8Ac4847Ee8E7960170c83772a",
-  "at": "2026-12-14T15:30:38.097Z",
+  "address": "0x0c7F55679D8f1e1f3F57f886DcB45234AE0838fd",
+  "at": "2026-12-16T16:10:05.798Z",
   "cases": [
     {
       "case": "chalk 5 and CommonJS require",
@@ -13,9 +13,10 @@
       "got": "BREAKING",
       "record": {
         "asker": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
-        "checked_at": 1797262202,
-        "digest": "8dc4e7b720e4e81b2a7bbc457f8d84bc80f75a6ed4682c1a29b46e4ef88aed69",
-        "id": "2",
+        "checked_at": 1797437209,
+        "complete": true,
+        "digest": "a4454967873c3369c5e383e807bf7af034aef5ddde00de40f3e15517845e351d",
+        "id": "0",
         "notes_sha": "851a6e45f99385431be9e1ae1d598c6f140489944c553542d46dabfb8cd1bc98",
         "published_at": "2021-11-26T10:13:19Z",
         "release": "54123394",
@@ -25,8 +26,8 @@
         "tag": "v5.0.0",
         "verdict": "BREAKING"
       },
-      "tx": "0xe4f6ad7359f2af2f4743358fea234651f390d12faeb175fb566f4baf0f51cec0",
-      "explorer": "https://scan.bradbury.genlayer.com/tx/0xe4f6ad7359f2af2f4743358fea234651f390d12faeb175fb566f4baf0f51cec0",
+      "tx": "0x439b2ec691c3eb180d6d038b0a4e928e84b1d9dc7a06e74b3b236d779f50cff0",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0x439b2ec691c3eb180d6d038b0a4e928e84b1d9dc7a06e74b3b236d779f50cff0",
       "pass": true
     },
     {
@@ -40,9 +41,10 @@
       "got": "BREAKING",
       "record": {
         "asker": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
-        "checked_at": 1797262061,
-        "digest": "6f7a36538775f1691f76ae7d192351539ad2c8aeadef11a529fd4f7010e4d546",
-        "id": "0",
+        "checked_at": 1797437235,
+        "complete": true,
+        "digest": "794a4613031f0b58ce77758dea3cd600715a0ababad7fa3243aab7a4082651f9",
+        "id": "1",
         "notes_sha": "ee58df019edf157b1c06b79edcb41d8d2fc7cb648e920492c16116a9e41872dc",
         "published_at": "2024-09-10T04:51:37Z",
         "release": "174251842",
@@ -52,8 +54,8 @@
         "tag": "v5.0.0",
         "verdict": "BREAKING"
       },
-      "tx": "0x9de9a60ef8a10ff8b60cb55768cb7c1a0cc2914ba23b82033d4d1236ef3a6875",
-      "explorer": "https://scan.bradbury.genlayer.com/tx/0x9de9a60ef8a10ff8b60cb55768cb7c1a0cc2914ba23b82033d4d1236ef3a6875",
+      "tx": "0x1058a9a65c187b41caf27d3c2dbe1133c16346d5b79290436fc953b9af3e9c23",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0x1058a9a65c187b41caf27d3c2dbe1133c16346d5b79290436fc953b9af3e9c23",
       "pass": true
     },
     {
@@ -67,9 +69,10 @@
       "got": "SAFE",
       "record": {
         "asker": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
-        "checked_at": 1797262098,
-        "digest": "72f1115d96e2d580282f8f98d2ec2e6a62d511477830701351b65523a724cd88",
-        "id": "1",
+        "checked_at": 1797437272,
+        "complete": true,
+        "digest": "81d896dec008d3a2b9a63d57f21e74ff575cf916fc400e290ba2b76e83cea7e7",
+        "id": "2",
         "notes_sha": "a7f3ffe74025fdc0dc8452f6610c76baa2b5e44db79db77e5252d1733bb9a659",
         "published_at": "2022-01-09T14:57:19Z",
         "release": "56690629",
@@ -79,8 +82,36 @@
         "tag": "v12.0.1",
         "verdict": "SAFE"
       },
-      "tx": "0x4156193b762628932c25bcb49e369b5975ef9ee570024077ce8ec92da1742d5e",
-      "explorer": "https://scan.bradbury.genlayer.com/tx/0x4156193b762628932c25bcb49e369b5975ef9ee570024077ce8ec92da1742d5e",
+      "tx": "0xebc0a1df920c4fc0eb6fe83b36b33453ae93ad87bf64480b6fd14832b1f4f489",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0xebc0a1df920c4fc0eb6fe83b36b33453ae93ad87bf64480b6fd14832b1f4f489",
+      "pass": true
+    },
+    {
+      "case": "Node 18, a break described after the 16,000 character cut",
+      "args": [
+        "nodejs/node",
+        "v18.0.0",
+        "v8.writeHeapSnapshot() called with a file path it cannot open, in code that relies on it not throwing"
+      ],
+      "want": "NOT_SAFE",
+      "got": "UNCLEAR",
+      "record": {
+        "asker": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+        "checked_at": 1797437321,
+        "complete": false,
+        "digest": "c4ae4942509d855dbd2fa595bc15cca16d123938e2837f143cbd6b8f65aab96f",
+        "id": "3",
+        "notes_sha": "68604c3788957c6d87176fc09971a18c5ae00972d6d50f19e01e96b4d3649b60",
+        "published_at": "2022-04-19T16:14:54Z",
+        "release": "64758326",
+        "repo": "nodejs/node",
+        "source": "https://api.github.com/repos/nodejs/node/releases/tags/v18.0.0",
+        "surface": "v8.writeHeapSnapshot() called with a file path it cannot open, in code that relies on it not throwing",
+        "tag": "v18.0.0",
+        "verdict": "UNCLEAR"
+      },
+      "tx": "0xc74c7261945c4966ca19734f49028e655f7baa61046777860fd131ab59d8eedd",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0xc74c7261945c4966ca19734f49028e655f7baa61046777860fd131ab59d8eedd",
       "pass": true
     },
     {
@@ -93,8 +124,8 @@
       "want": "NOTHING",
       "got": "nothing stored",
       "record": null,
-      "tx": "0x685adf0c318450662c4f1b2fa4bb5df3c57f262856d633e1cb6912495c6c216d",
-      "explorer": "https://scan.bradbury.genlayer.com/tx/0x685adf0c318450662c4f1b2fa4bb5df3c57f262856d633e1cb6912495c6c216d",
+      "tx": "0x36a9e673aec5f4a7b54a36a7ea1e69aaa4c0a170aac38a603ebc0831c4c92f5c",
+      "explorer": "https://scan.bradbury.genlayer.com/tx/0x36a9e673aec5f4a7b54a36a7ea1e69aaa4c0a170aac38a603ebc0831c4c92f5c",
       "pass": true
     }
   ]

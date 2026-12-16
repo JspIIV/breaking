@@ -1,5 +1,5 @@
 Breaking: does this release break the part of the library I use? A GenLayer Intelligent Contract that answers from the release's own notes.
 
-check(repo, tag, surface) takes a public GitHub repository, a release tag and the part of the library the asker depends on ("require('chalk') from CommonJS code"). The contract reads the release notes itself from GitHub's releases endpoint, never from the asker, and each validator reads them again. Every validator's model rules BREAKING, SAFE or UNCLEAR for that surface, and the round agrees only on the same notes and the same verdict. Other contracts gate on safe(id).
+check(repo, tag, surface) takes a public GitHub repository, a release tag and the part of the library the asker depends on ("require('chalk') from CommonJS code"). The contract reads the release notes itself from GitHub's releases endpoint, never from the asker, and each validator reads them again. Every validator's model rules BREAKING, SAFE or UNCLEAR for that surface, and the round agrees only on the same notes and the same verdict. Notes too long to be read whole are never ruled SAFE. Other contracts gate on safe(id).
 
 Reusable by dependency bots, coding agents that keep projects current, and upgrade policies that should only move when the part they use is untouched.

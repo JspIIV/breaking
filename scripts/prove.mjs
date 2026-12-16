@@ -32,7 +32,7 @@ for (const k of CASES) {
 const page = JSON.parse(await r.readContract({ address, functionName: 'page', args: [0, 50] }));
 const out = CASES.map((k) => {
   const rec = page.items.find((i) => Object.entries(k.match).every(([f, v]) => i[f] === v));
-  const pass = rec ? rec.verdict === k.expect : k.expect === 'NOTHING';
+  const pass = rec ? (k.expect === 'NOT_SAFE' ? rec.verdict !== 'SAFE' && rec.complete === false : rec.verdict === k.expect) : k.expect === 'NOTHING';
   console.log(pass ? 'PASS' : 'FAIL', k.name, '->', rec ? rec.verdict : 'nothing stored', '| want', k.expect);
   return { case: k.name, args: k.args, want: k.expect, got: rec ? rec.verdict : 'nothing stored', record: rec || null, tx: st[k.name].hash, explorer: EXPLORER + '/tx/' + st[k.name].hash, pass };
 });
